@@ -17,10 +17,13 @@ Usage: minicalc
 + - * / sqrt ^ c
 ```
 
-+ - * /: usual meaning
-sqrt: square root
-^: power
-c: clears the (result) stack
+`+` `-` `*` `/`: usual meaning
+
+`sqrt`: square root
+
+`^`: power
+
+`c`: clears the (result) stack
 
 ## Examples ##
 ```
