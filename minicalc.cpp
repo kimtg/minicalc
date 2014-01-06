@@ -17,7 +17,7 @@ void err_neo() {
 int main() {
   string line;
   list<double> stk;
-  puts("minicalc (C) 2013-2014 KIM Taegyoon");
+  puts("minicalc (C) 2013-2014 KIM Taegyoon (https://bitbucket.org/ktg/minicalc)");
   puts("+ - * / sqrt ^");
   while (printf("> "), getline(cin, line)) {
     stringstream ss(line);
