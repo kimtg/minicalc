@@ -14,7 +14,7 @@ Usage: minicalc
 
 ## Reference ##
 ```
-+ - * / sqrt ^ c
++ - * / sqrt ^
 ```
 
 `+` `-` `*` `/`: usual meaning
@@ -22,8 +22,6 @@ Usage: minicalc
 `sqrt`: square root
 
 `^`: power
-
-`c`: clears the (result) stack
 
 ## Examples ##
 ```
