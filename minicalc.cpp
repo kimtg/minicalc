@@ -1,4 +1,4 @@
-// (C) 2013 KIM Taegyoon
+// (C) 2013-2014 KIM Taegyoon
 // Postfix Calculator
 
 #include <iostream>
@@ -54,12 +54,10 @@ int main() {
 				double a1 = stk.back(); stk.pop_back();
 				stk.push_back(pow(a1, a2));
 			}
-			list<double>::iterator i = stk.begin();
-			for(; i!=stk.end(); i++) {
-				printf("%.16g ", *i);
-			}
-			puts("");
 		}
+    if (!stk.empty()) {
+      printf("%.16g\n", stk.back());
+    }    
 		stk.clear();
 	}
 }
