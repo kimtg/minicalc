@@ -55,9 +55,9 @@ int main() {
 				stk.push_back(pow(a1, a2));
 			}
 		}
-    if (!stk.empty()) {
-      printf("%.16g\n", stk.back());
-    }    
+		if (!stk.empty()) {
+		  printf("%.16g\n", stk.back());
+		}    
 		stk.clear();
 	}
 }
