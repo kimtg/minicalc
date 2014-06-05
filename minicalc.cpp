@@ -17,7 +17,15 @@ int main() {
 	list<double> stk;
 	puts("minicalc (C) 2013-2014 KIM Taegyoon (https://bitbucket.org/ktg/minicalc)");
 	puts("+ - * / sqrt ^");
-	while (printf("> "), getline(cin, line)) {
+	while (true) {
+		printf("> ");
+		if (!stk.empty()) {
+			double r = stk.back();
+			printf("%.16g ", r);
+			stk.clear();
+			stk.push_back(r);
+		}
+		if (!getline(cin, line)) break;
 		stringstream ss(line);
 		string tok;
 		while (getline(ss, tok, ' ')) {
@@ -55,9 +63,5 @@ int main() {
 				stk.push_back(pow(a1, a2));
 			}
 		}
-		if (!stk.empty()) {
-		  printf("%.16g\n", stk.back());
-		}    
-		stk.clear();
 	}
 }
