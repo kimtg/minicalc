@@ -1,4 +1,4 @@
-// (C) 2013-2014 KIM Taegyoon
+// (C) 2013-2019 KIM Taegyoon
 // Postfix Calculator
 
 #include <iostream>
@@ -9,13 +9,19 @@
 #include <cmath>
 using namespace std;
 
-#define CHECK_NUM_OP(n)\
-	if (stk.size() < n) {printf("Not enough operands. Required: %d. Given: %d.\n", n, stk.size()); break;}
+list<double> stk;
+
+bool num_op_ok(size_t n) {
+	if (stk.size() < n) {
+		printf("Not enough operands. Required: %d. Given: %d.\n", n, stk.size());
+		return false;
+	}
+	return true;
+}
 
 int main() {
-	string line;
-	list<double> stk;
-	puts("minicalc (C) 2013-2014 KIM Taegyoon (https://bitbucket.org/ktg/minicalc)");
+	string line;	
+	puts("minicalc: A Postfix Calculator\n(C) 2013-2019 KIM Taegyoon (https://bitbucket.org/ktg/minicalc)");
 	puts("+ - * / sqrt ^");
 	while (true) {
 		printf("> ");
@@ -30,34 +36,34 @@ int main() {
 		string tok;
 		while (getline(ss, tok, ' ')) {
 			if (tok.size() == 0) continue;
-			if (isdigit(tok[0])) {
+			if (isdigit(tok[0]) || (tok.length() >= 2 && tok[0] == '-')) {
 				stk.push_back(atof(tok.c_str()));
 			} else if (tok == "+") {
-				CHECK_NUM_OP(2)
+				if (!num_op_ok(2)) break;
 				double a2 = stk.back(); stk.pop_back();
 				double a1 = stk.back(); stk.pop_back();
 				stk.push_back(a1 + a2);
 			} else if (tok == "-") {
-				CHECK_NUM_OP(2)
+				if (!num_op_ok(2)) break;
 				double a2 = stk.back(); stk.pop_back();
 				double a1 = stk.back(); stk.pop_back();
 				stk.push_back(a1 - a2);
 			} else if (tok == "*") {
-				CHECK_NUM_OP(2)
+				if (!num_op_ok(2)) break;
 				double a2 = stk.back(); stk.pop_back();
 				double a1 = stk.back(); stk.pop_back();
 				stk.push_back(a1 * a2);
 			} else if (tok == "/") {
-				CHECK_NUM_OP(2)
+				if (!num_op_ok(2)) break;
 				double a2 = stk.back(); stk.pop_back();
 				double a1 = stk.back(); stk.pop_back();
 				stk.push_back(a1 / a2);
 			} else if (tok == "sqrt") {
-				CHECK_NUM_OP(1)
+				if (!num_op_ok(1)) break;
 				double a1 = stk.back(); stk.pop_back();
 				stk.push_back(sqrt(a1));
 			} else if (tok == "^") {
-				CHECK_NUM_OP(2)
+				if (!num_op_ok(2)) break;
 				double a2 = stk.back(); stk.pop_back();
 				double a1 = stk.back(); stk.pop_back();
 				stk.push_back(pow(a1, a2));

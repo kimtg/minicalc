@@ -1,7 +1,5 @@
 # minicalc: A Postfix Calculator #
 
-(C) 2013-2014 KIM Taegyoon
-
 ## Compile ##
 ```
 make
@@ -31,7 +29,7 @@ Usage: minicalc
 
 ## License ##
 
-   Copyright 2013-2014 KIM Taegyoon
+   Copyright 2013-2019 KIM Taegyoon
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
